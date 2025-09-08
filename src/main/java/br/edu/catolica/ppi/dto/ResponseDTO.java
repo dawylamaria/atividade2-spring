@@ -6,8 +6,6 @@ import lombok.Data;
 @Data
 @Builder
 public class ResponseDTO {
-
-    private String message;
-
     private Integer statusCode;
+    private String message;
 }

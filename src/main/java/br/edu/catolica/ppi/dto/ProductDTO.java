@@ -1,8 +1,6 @@
 package br.edu.catolica.ppi.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.Builder;
 import lombok.Data;
 
@@ -15,14 +13,14 @@ public class ProductDTO {
     private Long id;
 
     @NotBlank(message = "Descrição é obrigatória")
+    @Size(min = 3, max = 120, message = "Descrição deve ter entre 3 e 120 caracteres")
     private String description;
 
     @NotNull(message = "Preço é obrigatório")
-    @Positive(message = "Preço deve ser positivo")
+    @DecimalMin(value = "0.01", message = "Preço deve ser maior que zero")
     private BigDecimal price;
 
     @NotBlank(message = "Fabricante é obrigatório")
+    @Size(min = 2, max = 60, message = "Fabricante deve ter entre 2 e 60 caracteres")
     private String maker;
-
-    private Boolean active;
 }

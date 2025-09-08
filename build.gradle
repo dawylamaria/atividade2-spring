@@ -20,17 +20,27 @@ repositories {
 }
 
 dependencies {
+	// Spring Boot
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// Lombok
 	compileOnly 'org.projectlombok:lombok'
-	runtimeOnly 'org.postgresql:postgresql'
-	runtimeOnly 'mysql:mysql-connector-j:8.1.1'
 	annotationProcessor 'org.projectlombok:lombok'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	// MapStruct
 	implementation 'org.mapstruct:mapstruct:1.6.3'
 	annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+
+	// Banco de dados
+	runtimeOnly 'com.mysql:mysql-connector-j:8.0.33'
+	// runtimeOnly 'org.postgresql:postgresql' // descomente apenas se precisar do PostgreSQL
+
+	// Testes
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
 
 }
 
@@ -41,11 +51,9 @@ checkstyle {
 	configProperties = [
 			"checkstyle.cache.file" : "${buildDir}/checkstyle/cachefile"
 	]
-
 }
 
 tasks.withType(Checkstyle).configureEach {
-
 	reports {
 		xml.required.set(false)
 		html.required.set(true)
@@ -53,11 +61,9 @@ tasks.withType(Checkstyle).configureEach {
 	}
 }
 
-
 // ---------------- Relatórios no "check" ----------------
 check.dependsOn tasks.withType(Checkstyle)
 
 tasks.named('test') {
 	useJUnitPlatform()
 }
-
